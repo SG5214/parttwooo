@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2;
+            color: #d63384;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 2em;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #no {
+            background-color: #ccc;
+            color: black;
+            position: absolute; /* Allows movement */
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Nicole, will you be my Valentine? </h1>
+    <p>Choose wisely...</p>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+    <div id="message"></div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const message = document.getElementById('message');
+
+        // Function to move the No button randomly
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - 100); // Random X position
+            const y = Math.random() * (window.innerHeight - 50); // Random Y position
+            noButton.style.left = `${x}px`;
+            noButton.style.top = `${y}px`;
+        }
+
+        // Event listener for No button
+        noButton.addEventListener('click', moveNoButton);
+
+        // Event listener for Yes button
+        yesButton.addEventListener('click', () => {
+            message.textContent = "sahi button dabbya! Hun part 2 and 3 vi jaldi a rahe ne!!";
+            noButton.style.display = 'none'; // Hide No button
+            yesButton.style.display = 'none'; // Hide Yes button
+        });
+    </script>
+</body>
+</html>
